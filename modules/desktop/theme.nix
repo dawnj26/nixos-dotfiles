@@ -47,7 +47,6 @@
         color-scheme = "prefer-dark";
         cursor-theme = "Bibata-Modern-Ice";
       };
-      "org/gnome/desktop/wm/preferences".button-layout = "";
     };
 
     home.packages = [pkgs.qt6Packages.qt6ct];
