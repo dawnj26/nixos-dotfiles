@@ -17,9 +17,6 @@
           gaming
           home-manager
           amd
-        ]
-        ++ [
-          inputs.brave.nixosModules.default
         ];
     };
 in {
