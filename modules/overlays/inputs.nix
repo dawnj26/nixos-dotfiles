@@ -2,16 +2,12 @@
   flake.modules.nixos.overlays = {
     nixpkgs.config.allowUnfree = true;
 
-    imports = [
-      inputs.mangowm.nixosModules.mango
-    ];
-
     nixpkgs.overlays = [
       inputs.nix-cachyos-kernel.overlays.pinned
       inputs.spotx-nix.overlays.default
       (final: prev: let
-       system = final.stdenv.hostPlatform.system;
-        in {
+        system = final.stdenv.hostPlatform.system;
+      in {
         zed-editor-bin = final.callPackage ../../packages/zed-editor-bin.nix {};
         vibe = final.callPackage ../../packages/vibe.nix {};
 
@@ -33,7 +29,6 @@
   flake.modules.homeManager.overlays = {
     imports = [
       inputs.noctalia.homeModules.default
-      inputs.mangowm.hmModules.mango
     ];
   };
 }

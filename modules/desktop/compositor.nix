@@ -1,27 +1,38 @@
 {inputs, ...}: {
   flake.modules.nixos.desktop = {pkgs, ...}: let
-    mango = inputs.mangowm.packages.${pkgs.stdenv.hostPlatform.system}.mango;
+    hyprPkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
   in {
-    programs.mango = {
+    programs.hyprland = {
       enable = true;
-      addLoginEntry = false;
+      withUWSM = true;
+      package = hyprPkgs.hyprland;
+      portalPackage = hyprPkgs.xdg-desktop-portal-hyprland;
     };
 
-    programs.uwsm = {
-      enable = true;
-      waylandCompositors.mango = {
-        prettyName = "Mango";
-        comment = "MangoWM managed by UWSM";
-        binPath = "${mango}/bin/mango";
-      };
-    };
+    programs.uwsm.enable = true;
   };
-  flake.modules.homeManager.desktop = {config, ...}: {
-    wayland.windowManager.mango = {
-      systemd.enable = false;
-    };
 
-    xdg.configFile."mango".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/mango";
+  flake.modules.homeManager.desktop = {
+    config,
+    pkgs,
+    ...
+  }: let
+    hyprConfigPath = "${config.home.homeDirectory}/nixos-dotfiles/config/hypr";
+  in {
+    wayland.windowManager.hyprland.systemd.enable = false;
+
+    xdg.configFile."uwsm/env".source = "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
+    xdg.configFile."hypr".source = config.lib.file.mkOutOfStoreSymlink hyprConfigPath;
+
+    # Add Hyprland lua completions
+    home.file."${hyprConfigPath}/.luarc.json".text = ''
+      {
+        "workspace": {
+          "library": [
+            "${pkgs.hyprland}/share/hypr/stubs"
+          ]
+        }
+      }
+    '';
   };
 }

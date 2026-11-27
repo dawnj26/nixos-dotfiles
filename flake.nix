@@ -23,11 +23,7 @@
       url = "github:xddxdd/nix-cachyos-kernel/release";
     };
 
-    mangowm = {
-      url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
+    hyprland.url = "github:hyprwm/Hyprland";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
     spotx-nix = {

@@ -5,7 +5,7 @@
       TERMINAL = "foot";
       EDITOR = "nvim";
       VISUAL = "nvim";
-      WLR_RENDERER = "vulkan";
+      HYPRCURSOR_THEME = "Bibata-Modern-Ice";
     };
   };
 }
