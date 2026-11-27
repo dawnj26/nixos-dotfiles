@@ -16,7 +16,7 @@
         vibe = final.callPackage ../../packages/vibe.nix {};
 
         hyprmoncfg = prev.hyprmoncfg.overrideAttrs (_: rec {
-          version = "1.28.0";
+          version = "1.30.0";
           src = final.fetchFromGitHub {
             owner = "crmne";
             repo = "hyprmoncfg";
