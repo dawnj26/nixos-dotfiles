@@ -4,12 +4,7 @@ hl.config({
 		gaps_out = { 8, 8, 8, 8 },
 
 		border_size = 2,
-
-		allow_tearing = false,
-		col = {
-			active_border = "rgb(0db9d7)",
-			inactive_border = "rgba(595959aa)",
-		},
+		allow_tearing = true,
 	},
 	animations = {
 		enabled = false,
@@ -17,5 +12,7 @@ hl.config({
 	misc = {
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
+		disable_splash_rendering = true,
 	},
+	["decoration.blur.enabled"] = false
 })
