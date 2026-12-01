@@ -5,9 +5,7 @@
       enable32Bit = true;
     };
 
-    programs.gamemode = {
-      enable = true;
-    };
+    programs.gamemode.enable = true;
 
     programs.steam = {
       enable = true;
@@ -26,6 +24,7 @@
       mangohud
       winetricks
       umu-launcher
+      gamescope
     ];
   };
 
